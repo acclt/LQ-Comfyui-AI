@@ -16,7 +16,7 @@ Restart ComfyUI after installation.
 
 ```text
 LQ -> 文本预处理
-LQ -> 企业微信图片推送
+LQ -> 企业微信推送
 ```
 
 ## File Overview
@@ -74,7 +74,7 @@ Output:
 
 - `clean_text`: cleaned prompt text.
 
-### 企业微信图片推送
+### 企业微信推送
 
 Pushes a generated ComfyUI image to a WeCom robot webhook and passes the original image through.
 
@@ -82,7 +82,8 @@ Inputs:
 
 - `image`: ComfyUI `IMAGE` input.
 - `webhook_url`: WeCom robot webhook URL.
-- `push_text`: optional text message sent before the image file.
+- `push_text`: optional text message sent before the image or file.
+- `send_mode`: send the generated PNG as an inline `图片` message or a downloadable `文件` message.
 
 Outputs:
 
@@ -92,8 +93,10 @@ Outputs:
 Notes:
 
 - The webhook URL default is intentionally empty. Paste your own webhook in the node UI.
-- The node uploads the generated image as a PNG file, then sends it as a WeCom file message.
+- `图片` sends the PNG directly as a Base64 + MD5 WeCom image message. WeCom limits this mode to 2 MiB.
+- `文件` uploads the PNG and sends it as a downloadable WeCom file message.
 - The node sends `push_text` first when it is not empty.
+- The node is an output node and runs on every queued prompt, even when its outputs are not connected further.
 
 ## Dependencies
 
